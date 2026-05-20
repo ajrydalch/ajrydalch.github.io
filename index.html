@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrew Rydalch | Product Manager Portfolio</title>
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --text: #1a1a1a;
+    --text-light: #555;
+    --accent: #1a3a5c;
+    --accent-light: #e8eef4;
+    --border: #ddd;
+    --card-bg: #fff;
+    --max-w: 820px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Georgia', 'Times New Roman', serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* --- Header --- */
+  .site-header {
+    background: var(--accent);
+    color: #fff;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  .site-header h1 { font-size: 2rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 0.25rem; }
+  .site-header .subtitle { font-size: 1.05rem; font-style: italic; opacity: 0.85; margin-bottom: 1rem; }
+  .site-header .contact-links { font-size: 0.9rem; opacity: 0.75; }
+  .site-header .contact-links a { color: #fff; }
+
+  /* --- Nav --- */
+  nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0.75rem 1.5rem;
+    text-align: center;
+  }
+  nav a { margin: 0 1rem; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  /* --- Main --- */
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+
+  /* --- Bio section --- */
+  .bio-section { padding: 3rem 0 2rem; }
+  .bio-section h2 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--accent); }
+  .bio-section p { margin-bottom: 1rem; font-size: 0.98rem; }
+  .how-i-work { margin-top: 1.5rem; }
+  .how-i-work h3 { font-size: 1.05rem; margin-top: 1.25rem; margin-bottom: 0.5rem; color: var(--accent); }
+  .how-i-work p { font-size: 0.95rem; }
+
+  /* --- Case study cards --- */
+  .cases-section { padding: 2rem 0 3rem; }
+  .cases-section > h2 { font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--accent); }
+  .cases-section > p.cases-intro { font-size: 0.92rem; color: var(--text-light); margin-bottom: 1.5rem; }
+
+  .case-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .case-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+  .case-card-header {
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .case-card-header:hover { background: var(--accent-light); }
+  .case-card-header h3 { font-size: 1.05rem; color: var(--accent); flex: 1; }
+  .case-card-header .arrow {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-left: 1rem;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .case-card.open .case-card-header .arrow { transform: rotate(180deg); }
+  .case-meta { font-size: 0.85rem; color: var(--text-light); margin-top: 0.25rem; font-style: italic; }
+  .case-summary { font-size: 0.92rem; color: var(--text-light); margin-top: 0.5rem; line-height: 1.6; }
+  .case-card-body {
+    display: none;
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .case-card.open .case-card-body { display: block; }
+  .case-card-body h4 { font-size: 1rem; color: var(--accent); margin-top: 1.5rem; margin-bottom: 0.5rem; }
+  .case-card-body p { font-size: 0.92rem; margin-bottom: 0.75rem; }
+  .case-card-body ul { font-size: 0.92rem; margin-left: 1.25rem; margin-bottom: 0.75rem; }
+  .case-card-body li { margin-bottom: 0.4rem; }
+  .case-card-body blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    background: var(--accent-light);
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-light);
+  }
+  .tradeoffs-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; font-size: 0.85rem; }
+  .tradeoffs-table th { background: var(--accent); color: #fff; padding: 0.5rem 0.75rem; text-align: left; font-weight: 600; }
+  .tradeoffs-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .tradeoffs-table tr:last-child td { border-bottom: none; }
+  .reflection-box { background: var(--accent-light); border-radius: 4px; padding: 1rem 1.25rem; margin-top: 1rem; }
+  .reflection-box h4 { margin-top: 0; }
+  .reflection-box p { font-size: 0.9rem; }
+
+  /* --- Contact --- */
+  .contact-section { padding: 2rem 0 3rem; text-align: center; border-top: 1px solid var(--border); }
+  .contact-section h2 { font-size: 1.4rem; color: var(--accent); margin-bottom: 0.75rem; }
+  .contact-section p { font-size: 0.95rem; color: var(--text-light); }
+
+  /* --- Footer --- */
+  footer { text-align: center; padding: 1.5rem; font-size: 0.8rem; color: var(--text-light); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>ANDREW RYDALCH</h1>
+  <div class="subtitle">Technical Product Manager &mdash; AI/ML and Enterprise Platforms</div>
+  <div class="contact-links">
+    <a href="https://linkedin.com/in/andrew-rydalch">LinkedIn</a>
+  </div>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#case-studies">Case Studies</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="container">
+
+  <!-- BIO -->
+  <section class="bio-section" id="about">
+    <h2>About</h2>
+    <p>I am a mid-career product manager who spends most days at the intersection of applied machine learning, enterprise data systems, and field operations. I came to product management through engineering, and I gravitate toward problems where the technology is unfamiliar to the business and the business is unfamiliar to the technology. The translation work is where I do my best thinking.</p>
+    <p>Over the past several years I have led product development for AI-driven enterprise applications deployed against operationally critical infrastructure. The products I have shipped do not fail quietly. They either generate trusted recommendations that change how field crews are dispatched, planners are scheduled, and capital is allocated&mdash;or they degrade into noise that the operational users stop opening. That bar has shaped how I think about scope, evidence, and human-in-the-loop design.</p>
+
+    <div class="how-i-work">
+      <h3>Translating ambiguity into shippable scope</h3>
+      <p>Most of the work I get handed starts as a strategic objective and a half-built data science prototype. The product management job is to figure out what production actually means to the business, then negotiate scope hard enough that the team can deliver something defensible inside a quarter rather than a roadmap that perpetually slides.</p>
+
+      <h3>Technical depth, especially in AI and ML</h3>
+      <p>I am comfortable reading model code, inspecting feature engineering choices, and arguing with data scientists about whether precision or recall matters more for a given workflow. On AI products I treat explainability, confidence calibration, and human-in-the-loop governance as core product requirements rather than afterthoughts.</p>
+
+      <h3>Stakeholder alignment across deep org structures</h3>
+      <p>Enterprise products live or die by stakeholder coverage. I spend real time with the business unit sponsor, the engineering SMEs who will actually use the product, the data science team building the models, and the solution team deploying the platform. I treat misalignment as a product defect to surface early rather than a political problem to manage.</p>
+
+      <h3>Outcome-driven, with the receipts</h3>
+      <p>Every PRD I own ties back to a quantified business outcome: avoided emergency repair cost, improved capital allocation efficiency, reduced manual review time, working capital released. I am skeptical of soft success metrics, and I prefer to ship something measurable in a constrained region before claiming territory-wide value.</p>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="cases-section" id="case-studies">
+    <h2>Selected Case Studies</h2>
+    <p class="cases-intro">Client names and confidential details have been removed. The work is described at a level that preserves the substance while respecting the underlying engagements.</p>
+
+    <!-- CASE 1: Chassis Leasing -->
+    <div class="case-card" id="case-chassis">
+      <div class="case-card-header" onclick="toggleCase(this)">
+        <div>
+          <h3>A Phased AI Platform Build-Out for a Chassis Leasing Operator</h3>
+          <div class="case-meta">Lead Product Manager &bull; GenAI Platform &bull; 4 Phases</div>
+          <div class="case-summary">Led product across four phases of a Generative AI platform engagement at a US intermodal chassis leasing company. Turned a single M&amp;R cost optimization pilot into the operational forecasting backbone of the business.</div>
+        </div>
+        <span class="arrow">&#9662;</span>
+      </div>
+      <div class="case-card-body">
+        <h4>Context</h4>
+        <p>The client operates one of the larger intermodal chassis leasing fleets in the US (~200,000 chassis). Operations ran through legacy invoicing systems, fleet master files, and analyst-owned spreadsheets. Forecasting was manual, M&amp;R cost analysis was reactive, and there was no single application bringing fleet, vendor, and contract data into a common view.</p>
+
+        <h4>The Problem</h4>
+        <p>Four functions faced the same shape of problem: critical operational decisions being made from static, manually-assembled artifacts that no one trusted to be current. M&amp;R spend ran in the hundred-million-dollar range annually with no vendor benchmarking. The monthly term lease forecast was assembled by hand from three spreadsheets. Pool usage forecasting depended on a single analyst. Market managers had no consolidated supply and demand view.</p>
+
+        <h4>Approach</h4>
+        <p><strong>Phase 1 &mdash; GenAI M&amp;R Application:</strong> Scoped as a Generative AI platform (not a dashboard) to interrogate five years of structured and unstructured M&amp;R data via natural language. That early scoping decision made every subsequent extension possible.</p>
+        <p><strong>Phase 2 &mdash; Term Lease Forecast:</strong> Automated the monthly roll-forward calculation with a deliberately rules-based model. Full traceability at the contract-line level so the commercial team could defend every number in a CEO review.</p>
+        <p><strong>Phase 3 &mdash; Pool Usage Forecast:</strong> Replaced single-analyst process with a uniform seven-step calculation chain across all markets. Launched with the largest market fully validated and placeholder estimates for the rest.</p>
+        <p><strong>Phase 4 &mdash; Supply &amp; Demand Grid:</strong> Seven-day rolling forecast with per-cell deficit highlighting, dollar-quantified impact, and three scenario actions (Transfer, Accelerate M&amp;R, Accept Loss) that recalculated the full grid in real time.</p>
+
+        <blockquote>The most consequential PM call on this engagement was made on day one. Scoping the initial application as a Generative AI platform rather than a one-off dashboard meant that twelve months later, three additional forecasting applications could be added as configured extensions rather than separate product builds.</blockquote>
+
+        <h4>Key Tradeoffs</h4>
+        <table class="tradeoffs-table">
+          <tr><th>Decision</th><th>Chosen Path</th><th>What It Cost</th></tr>
+          <tr><td>Initial scoping</td><td>GenAI platform over purpose-built dashboard</td><td>Longer time to first screen; platform absorbed 3 extensions without re-architecting</td></tr>
+          <tr><td>Forecast model</td><td>Rules-based and fully traceable</td><td>Won't capture non-linear effects; full traceability at contract-line level</td></tr>
+          <tr><td>Pool usage launch</td><td>Largest market validated, rest estimated</td><td>Required validated-vs-estimated UI affordance; leadership started using tool weeks earlier</td></tr>
+          <tr><td>S&amp;D action set</td><td>Three action types only</td><td>Excluded sophisticated levers; kept scenario engine fast and dollar math defensible</td></tr>
+        </table>
+
+        <h4>Outcome</h4>
+        <p>A unified fleet digital twin with natural-language interrogation. A trusted monthly forecast replacing a multi-day spreadsheet compilation. Self-service pool forecasting compressing hours to seconds. A seven-day operational grid quantifying deficits and surfacing real-time scenario actions. Each application stands on its own; each is more valuable because of the others.</p>
+
+        <div class="reflection-box">
+          <h4>Reflection</h4>
+          <p><strong>The first product scoping decision is the most consequential.</strong> Early architectural commitments compound. The right time to fight for the platform thesis is at the initial project scoping stage.</p>
+          <p><strong>Trust is the throughput constraint.</strong> By the fourth application, scope conversations took a fraction of the time. Investing in trust during early phases produced compounding velocity later.</p>
+          <p><strong>Resist the urge to over-model.</strong> The commercial team didn't need the best forecast. They needed one they could defend in a CEO review, drill into, and change inputs on.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 2: Underground Reliability -->
+    <div class="case-card" id="case-reliability">
+      <div class="case-card-header" onclick="toggleCase(this)">
+        <div>
+          <h3>Proactive Reliability for an Underground Distribution Network</h3>
+          <div class="case-meta">Lead Product Manager &bull; ML Classification &bull; Major US Utility</div>
+          <div class="case-summary">Led product for an AI-driven reliability application detecting unknown broken cable spans across a multi-hundred-thousand-asset secondary electric network, deployed against an annual repair budget in the hundreds of millions.</div>
+        </div>
+        <span class="arrow">&#9662;</span>
+      </div>
+      <div class="case-card-body">
+        <h4>Context</h4>
+        <p>The client operates one of the largest underground secondary distribution networks in the world, serving several million customers. A broken cable span ("Open Main") in this meshed grid often goes undetected until something else fails and causes a customer outage. Roughly half of all maintenance was reactive, and a multi-billion-dollar gap existed between allocated capital and required network spend.</p>
+
+        <h4>The Problem</h4>
+        <p>A data science prototype existed: an isolation forest model run on demand from a Jupyter notebook by a single data scientist. No UI, no operational workflow, no way for engineering teams to engage with the results. Legacy prioritization tools were blind to unknown broken spans. The job was to turn that prototype into a product.</p>
+
+        <h4>Approach</h4>
+        <p><strong>MVP Scoping:</strong> Pushed back on full-territory deployment. Scoped to a single region (~25% of network), excluded bi-directional integration with the work management system, and delivered the subset of screens needed for engineers to triage, accept, reject, and escalate findings.</p>
+        <p><strong>Tiered Detection Architecture:</strong> Structured the detection problem as three tiers: graph topology (bridge edges, betweenness centrality), voltage signal correlation (first-difference correlation, state estimation residuals), and ML classification combining features from both tiers into a calibrated per-span probability score.</p>
+        <p><strong>Human-in-the-Loop Governance:</strong> No autonomous updates to operational records. Every flagged span required engineer review. Every action was logged for audit. Low-confidence outputs were explicitly labeled.</p>
+        <p><strong>Composite Risk Score:</strong> Combined known broken spans, AI-identified potential breaks, and extracted logic from two legacy prioritization tools into a single enterprise-grade risk score per span.</p>
+
+        <blockquote>On enterprise AI products at this scale, the autonomy constraints are not compliance theater. They are what makes adoption possible. Engineers will not act on outputs they cannot audit.</blockquote>
+
+        <h4>Key Tradeoffs</h4>
+        <table class="tradeoffs-table">
+          <tr><th>Decision</th><th>Chosen Path</th><th>What It Cost</th></tr>
+          <tr><td>MVP geographic scope</td><td>Single region (~25%)</td><td>Delayed full-territory value by 2-3 quarters</td></tr>
+          <tr><td>WMS integration</td><td>Excluded from MVP</td><td>Engineers manually translated findings; accepted friction for de-risked delivery</td></tr>
+          <tr><td>Inference cadence</td><td>Daily batch, no real-time</td><td>Won't catch fast-evolving conditions; matches actual engineering review workflow</td></tr>
+          <tr><td>Legacy tool replacement</td><td>Extract logic, rebuild, run in parallel</td><td>Extraction harder than scoped; documented risk early</td></tr>
+        </table>
+
+        <h4>Outcome</h4>
+        <p>~$1M/year in avoided emergency costs for the MVP region. Full-product target of $4M+/year. A 10% improvement in capital prioritization translates to tens of millions per year in redirected investment. Target measurable reduction in the ~50% unplanned-maintenance baseline year-over-year.</p>
+
+        <div class="reflection-box">
+          <h4>Reflection</h4>
+          <p><strong>Evidence is the product.</strong> The hardest design work was not the ML. It was the evidence package&mdash;voltage plots, network visualization, feature contributions, work history. Those made the recommendations actionable.</p>
+          <p><strong>Scope the legacy replacement separately.</strong> Extracting and rebuilding legacy logic was material work not visible to non-technical stakeholders until late. Should have lifted it into its own PRD section earlier.</p>
+          <p><strong>Negotiate the MVP boundary loudly.</strong> The explicit Out of Scope list became the single most useful artifact for managing expansion pressure.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 3: Brownfield Inventory -->
+    <div class="case-card" id="case-brownfield">
+      <div class="case-card-header" onclick="toggleCase(this)">
+        <div>
+          <h3>Inventory Optimization Designed to Fit a Brownfield Supply Chain</h3>
+          <div class="case-meta">Lead Product Manager &bull; AI Optimization + Control Tower &bull; Global Medical Device Manufacturer</div>
+          <div class="case-summary">Led product on an AI-driven inventory optimization application at a global medical device manufacturer with a billion-dollar inventory base, designed around bi-directional write-back to existing MRP and embedded Control Tower extension.</div>
+        </div>
+        <span class="arrow">&#9662;</span>
+      </div>
+      <div class="case-card-body">
+        <h4>Context</h4>
+        <p>A global medical device manufacturer with ~$1B in on-hand inventory across tens of facilities and tens of thousands of SKUs. The supply chain operated on established ERP/MRP systems. The client had also internally built a Control Tower that had become unmanageable at scale. Any AI product needed to fit into existing workflows, not compete with them.</p>
+
+        <h4>The Problem</h4>
+        <p>Three outcomes needed: right-size inventory at the SKU-facility level with dynamic recommendations, make recommendations operational (flowing back into ERP/MRP), and surface supply risk where planners were already working.</p>
+
+        <h4>Approach</h4>
+        <p><strong>MRP-Managed Scope:</strong> Scoped to ~25,000 item-facility pairs that passed through MRP settings, ensuring every recommendation had an executable destination in the operational system.</p>
+        <p><strong>Stochastic Optimization:</strong> Recommendations with configurable confidence intervals and evidence packages showing dominant uncertainty sources. Planners specify acceptable stockout risk; the application optimizes against that constraint.</p>
+        <p><strong>Bi-Directional Write-Back:</strong> Optimized reorder parameters write back into the source MRP. Not a parallel dashboard&mdash;an upstream input to the system planners already execute against.</p>
+        <p><strong>Agentic Side Panel:</strong> Natural-language conversational access to the same data the optimization engine uses, embedded inside the application rather than as a separate tool.</p>
+        <p><strong>Control Tower as Extension:</strong> Argued against a separate application. Embedded three risk views (Stockout, Backorder, Supplier Risk) inside the existing inventory optimization app, reusing data pipelines and avoiding change management overhead.</p>
+
+        <blockquote>On brownfield enterprise products, the deliverable that earns trust is bi-directional integration with the existing system of record. A product that produces a recommendation a planner has to manually retype into the operational system has lost the engagement before it starts.</blockquote>
+
+        <h4>Key Tradeoffs</h4>
+        <table class="tradeoffs-table">
+          <tr><th>Decision</th><th>Chosen Path</th><th>What It Cost</th></tr>
+          <tr><td>Deployment scope</td><td>MRP-managed SKUs, single facility</td><td>Excluded most of division's footprint; every recommendation operationally executable</td></tr>
+          <tr><td>MRP integration</td><td>Bi-directional write-back</td><td>More integration/validation work; removed manual re-entry friction</td></tr>
+          <tr><td>Recommendation framing</td><td>Stochastic with confidence intervals</td><td>More UI complexity; earned endorsement from experienced planners</td></tr>
+          <tr><td>Control Tower shape</td><td>Embedded extension, not separate app</td><td>Smaller contract value; faster delivery, lower adoption friction</td></tr>
+        </table>
+
+        <h4>Outcome</h4>
+        <p>Expected 15-25% inventory reduction on in-scope base (tens of millions in working capital release). Full-scale extrapolation: high-eight to nine-figure working capital release. Control Tower extension delivering eight-figure annual value across risk reduction and expediting cost savings. Platform positioned to anchor a broader supply chain suite.</p>
+
+        <div class="reflection-box">
+          <h4>Reflection</h4>
+          <p><strong>Brownfield architecture is the PM discipline that matters most.</strong> Every decision that kept the product compatible with what the client had already built&mdash;write-back, embedded extensions, client-provided playbooks&mdash;is what made the product land.</p>
+          <p><strong>The extension proposal was a product decision, not a sales decision.</strong> Smaller, embedded delivery over a larger headline contract. Faster time-to-value and lower adoption friction.</p>
+          <p><strong>Expose the uncertainty, do not hide it.</strong> Stochastic recommendations with visible confidence intervals produced more planner endorsement than deterministic outputs ever would.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 4: Inventory Optimization Pilot-to-Production -->
+    <div class="case-card" id="case-inventory">
+      <div class="case-card-header" onclick="toggleCase(this)">
+        <div>
+          <h3>Pilot to Production: AI-Driven Inventory Optimization in Precision Manufacturing</h3>
+          <div class="case-meta">Lead Product Manager &bull; AI Optimization &bull; Global Aerospace &amp; Defense Manufacturer</div>
+          <div class="case-summary">Led product on a 26-week inventory optimization pilot that delivered a mid-teens percentage reduction in on-hand inventory, then on the subsequent multi-year production scale-out across the enterprise.</div>
+        </div>
+        <span class="arrow">&#9662;</span>
+      </div>
+      <div class="case-card-body">
+        <h4>Context</h4>
+        <p>A global manufacturer of precision motion and fluid controls for aerospace and defense. Long lifecycles, low volumes per part, complex bills of material. Inventory planning ran on MRP outputs, planner judgment, and spreadsheet overlays. Buffer policies on most part numbers had not been recalibrated in years.</p>
+
+        <h4>The Problem</h4>
+        <p>Excess inventory on parts that didn't need it. Fragile service on parts that did. No systematic way to evaluate how policy should change across thousands of parts simultaneously with working-capital-vs-service-level tradeoffs made explicit.</p>
+
+        <h4>Approach</h4>
+        <p><strong>Representative Pilot Scope:</strong> Insisted on a representative cross-section of parts rather than curated easy wins. Over a thousand parts spanning specialty, low-volume, high-cost, and commodity items.</p>
+        <p><strong>Policy, Not Forecast:</strong> Framed the output as an inventory policy recommendation engine, not a demand forecast. For each part: reorder point and safety stock level that minimizes carrying cost subject to a fill-rate constraint.</p>
+        <p><strong>Visible Tradeoffs:</strong> Planners see the cost-vs-service-level curve and the recommended point on it. Not a black-box number, but an explicit tradeoff they own and can defend.</p>
+        <p><strong>Production Roadmap Built Into the Pilot:</strong> Data pipelines and architecture designed to scale without rearchitecting. Multi-echelon optimization scoped as a year-one production deliverable.</p>
+
+        <blockquote>Inventory optimization is fundamentally a tradeoff product, not an answer product. The PM job is to make sure the user sees the tradeoff, owns the choice, and can defend the policy to the next person who walks up to their desk.</blockquote>
+
+        <h4>Key Tradeoffs</h4>
+        <table class="tradeoffs-table">
+          <tr><th>Decision</th><th>Chosen Path</th><th>What It Cost</th></tr>
+          <tr><td>Pilot part selection</td><td>Representative cross-section</td><td>Modestly lower headline result; defensibility made production case credible</td></tr>
+          <tr><td>Output framing</td><td>Policy with visible tradeoff curves</td><td>More screen complexity; defensible recommendations planners endorsed</td></tr>
+          <tr><td>Multi-echelon timing</td><td>Single-echelon pilot, multi-echelon in production year one</td><td>Lower pilot results; kept pilot deliverable, made multi-echelon a firm commitment</td></tr>
+          <tr><td>Scale-out cadence</td><td>Waves through year one, segments by year two</td><td>Full enterprise coverage delayed to year three; each wave validated the next</td></tr>
+        </table>
+
+        <h4>Outcome</h4>
+        <p>~15% reduction in on-hand inventory with minimal fill-rate impact (multi-million-dollar savings on in-scope base). A fragile-parts segment identified for targeted safety stock increases. Three-year production scale-out commitment spanning additional business segments. Multi-echelon optimization and adjacent supply chain pilots scoped into the production roadmap.</p>
+
+        <div class="reflection-box">
+          <h4>Reflection</h4>
+          <p><strong>Representative scope beats curated scope, every time.</strong> A pilot that produces a strong number against a representative population converts. A curated one invites questions that are hard to answer.</p>
+          <p><strong>Frame the deliverable around the tradeoff, not the answer.</strong> The product that wins adoption makes the tradeoff visible and lets the user own the choice.</p>
+          <p><strong>Scope the next phase into the current one.</strong> By the end of each phase, the path to the next was already implicit. That's what kept the engagement converting forward.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <h2>Get in Touch</h2>
+    <p><a href="mailto:ajrydalch@gmail.com">ajrydalch@gmail.com</a> &bull; <a href="https://linkedin.com/in/andrew-rydalch">LinkedIn</a></p>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 Andrew Rydalch
+</footer>
+
+<script>
+function toggleCase(header) {
+  const card = header.closest('.case-card');
+  card.classList.toggle('open');
+}
+
+// Allow direct linking to a case study
+if (window.location.hash) {
+  const el = document.querySelector(window.location.hash);
+  if (el && el.classList.contains('case-card')) {
+    el.classList.add('open');
+    setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100);
+  }
+}
+</script>
+
+</body>
+</html>
